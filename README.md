@@ -12,7 +12,7 @@ npm run dev
 
 Then open <http://localhost:4321/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin>, which fills the site with the placeholder content and signs you in. The database and uploads stay in this directory and are not committed. Delete `data.db*` and `uploads/` to start again.
 
-`npm run typecheck` checks types.
+`npm run typecheck` checks types. Use it rather than `astro check` directly: it caps the memory, which a stray link into the Nix store once used up.
 
 ## Running it
 
