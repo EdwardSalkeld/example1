@@ -1,0 +1,97 @@
+---
+import type { ContentEntry } from "emdash";
+import { getSeoMeta } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import type { Painting, Photograph } from "../../emdash-env";
+import Base from "../layouts/Base.astro";
+import { absoluteImageUrl } from "../utils/media";
+
+interface Props {
+	entry: ContentEntry<Photograph> | ContentEntry<Painting>;
+	collection: "photographs" | "paintings";
+	back: string;
+	facts: (string | null | undefined)[];
+}
+
+const { entry, collection, back, facts } = Astro.props;
+const { title, featured_image: image, content } = entry.data;
+const gallery = (entry.data.gallery ?? []).filter((item) => item.image);
+const shownFacts = facts.filter((fact) => fact?.trim());
+const seo = getSeoMeta(entry, {
+	siteUrl: Astro.url.origin,
+	path: `/${collection}/${entry.id}`,
+	defaultOgImage: image ? absoluteImageUrl(image, Astro.url.origin) : undefined,
+});
+const sizes = "(min-width: 1680px) 1600px, 100vw";
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	type="article"
+	content={{ collection, id: entry.data.id, slug: entry.id }}
+>
+	<article class="frame work">
+		{
+			image && (
+				<div class="work__image" {...entry.edit.featured_image}>
+					<Image image={image} sizes={sizes} priority />
+				</div>
+			)
+		}
+		<header class="work__head">
+			<h1 class="work__title" {...entry.edit.title}>{title || "Untitled"}</h1>
+			{shownFacts.length > 0 && <p class="work__facts">{shownFacts.join(", ")}</p>}
+		</header>
+		<div class="prose work__notes" {...entry.edit.content}>
+			<PortableText value={content} />
+		</div>
+		{
+			gallery.map((item) => (
+				<figure class="work__image">
+					<Image image={item.image} sizes={sizes} />
+					{item.caption && <figcaption>{item.caption}</figcaption>}
+				</figure>
+			))
+		}
+		<p><a href={`/${collection}`}>{back}</a></p>
+	</article>
+</Base>
+
+<style>
+	.work {
+		display: grid;
+		gap: var(--spacing-2xl);
+		padding-block-start: var(--spacing-2xl);
+	}
+
+	/* The whole picture, in its own shape, within one screen */
+	.work__image :global(img) {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: 85vh;
+		max-height: 85svh;
+	}
+
+	.work__title {
+		font-size: var(--font-size-3xl);
+		line-height: var(--leading-tight);
+		overflow-wrap: anywhere;
+	}
+
+	.work__facts,
+	.work__image figcaption {
+		margin-block-start: var(--spacing-sm);
+		color: var(--color-muted);
+	}
+
+	.work__notes:empty {
+		display: none;
+	}
+</style>

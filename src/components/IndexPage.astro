@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+
+interface Props {
+	title: string;
+	collection: "photographs" | "paintings" | "writings";
+	empty: boolean;
+	/** The next page's cursor, when there is one */
+	nextCursor?: string;
+}
+
+const { title, collection, empty, nextCursor } = Astro.props;
+---
+
+<Base title={title}>
+	<div class="frame">
+		<h1 class="index-title">{title}</h1>
+		{
+			empty ? (
+				<div class="index-empty">
+					<p>Nothing here yet.</p>
+					{Astro.locals.user && (
+						<a href={`/_emdash/admin/content/${collection}/new`} class="btn">
+							Add the first one
+						</a>
+					)}
+				</div>
+			) : (
+				<slot />
+			)
+		}
+		{
+			nextCursor && (
+				<p class="index-more">
+					<a href={`?cursor=${encodeURIComponent(nextCursor)}`} rel="next">
+						Older
+					</a>
+				</p>
+			)
+		}
+	</div>
+</Base>
+
+<style>
+	.index-title {
+		padding-block: var(--page-head-space) var(--spacing-2xl);
+		font-size: var(--font-size-title);
+		line-height: var(--leading-none);
+		overflow-wrap: anywhere;
+	}
+
+	.index-empty {
+		display: grid;
+		justify-items: start;
+		gap: var(--spacing-lg);
+	}
+
+	.index-more {
+		padding-block-start: var(--spacing-2xl);
+		font-size: var(--font-size-lg);
+	}
+</style>

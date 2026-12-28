@@ -1,0 +1,23 @@
+---
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageLayoutBlock } from "../../../emdash-env";
+import { getSelectedWork } from "../../utils/works";
+import WorkGrid from "../WorkGrid.astro";
+
+type Props = BlockComponentProps<
+	Extract<PageLayoutBlock, { _type: "portfolio_selected_work" }>
+>;
+
+const works = await getSelectedWork();
+---
+
+<section class="frame">
+	<h2 class="section-label label">{Astro.props.value.heading}</h2>
+	{works.length > 0 ? <WorkGrid works={works} headingLevel={3} /> : <p>Nothing here yet.</p>}
+</section>
+
+<style>
+	.section-label {
+		margin-block-end: var(--spacing-xl);
+	}
+</style>

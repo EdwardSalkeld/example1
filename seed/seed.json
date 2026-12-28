@@ -1,0 +1,881 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "Portfolio Starter",
+    "description": "An editorial portfolio for studios and independent designers, with an indexed work list, case studies and galleries",
+    "author": "EmDash"
+  },
+  "settings": {
+    "title": "Example",
+    "tagline": "Photographs, paintings and writing.",
+    "seo": {
+      "titleSeparator": "—"
+    }
+  },
+  "blockTypes": [
+    {
+      "slug": "portfolio_statement",
+      "label": "Statement",
+      "description": "A large statement with an optional small label beside it. As the first block, it is the page heading. Line breaks are kept.",
+      "icon": "quotes",
+      "category": "Portfolio",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "text",
+              "label": "Statement",
+              "type": "text",
+              "required": true,
+              "validation": {
+                "maxLength": 160
+              }
+            },
+            {
+              "slug": "label",
+              "label": "Small label",
+              "type": "string",
+              "validation": {
+                "maxLength": 40
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "portfolio_selected_work",
+      "label": "Selected work",
+      "description": "Photographs and paintings with Show on home page switched on, or the newest when none are.",
+      "icon": "grid-four",
+      "category": "Portfolio",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "heading",
+              "label": "Heading",
+              "type": "string",
+              "required": true,
+              "defaultValue": "Selected work",
+              "validation": {
+                "maxLength": 40
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "portfolio_contact",
+      "label": "Contact details",
+      "description": "A heading, an introduction, a large email link and studio details, followed by the social profiles from Settings. As the first block, it is the page heading.",
+      "icon": "envelope-simple",
+      "category": "Portfolio",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "heading",
+              "label": "Heading",
+              "type": "string",
+              "required": true,
+              "defaultValue": "Get in touch",
+              "validation": {
+                "maxLength": 80
+              }
+            },
+            {
+              "slug": "label",
+              "label": "Small label",
+              "type": "string",
+              "validation": {
+                "maxLength": 40
+              }
+            },
+            {
+              "slug": "intro",
+              "label": "Introduction",
+              "type": "text",
+              "validation": {
+                "maxLength": 400
+              }
+            },
+            {
+              "slug": "email",
+              "label": "Email address",
+              "type": "string",
+              "required": true,
+              "validation": {
+                "maxLength": 254,
+                "pattern": "^[^\\s@:/]+@[^\\s@:/]+\\.[^\\s@:/]+$"
+              }
+            },
+            {
+              "slug": "email_label",
+              "label": "Label above the email in the details",
+              "type": "string",
+              "defaultValue": "Email",
+              "validation": {
+                "maxLength": 40
+              }
+            },
+            {
+              "slug": "details",
+              "label": "Studio details",
+              "type": "repeater",
+              "validation": {
+                "maxItems": 6,
+                "subFields": [
+                  {
+                    "slug": "label",
+                    "label": "Label",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "text",
+                    "label": "Text",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "note",
+                    "label": "Note (smaller, below the text)",
+                    "type": "string"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "portfolio_recent_writing",
+      "label": "Writing",
+      "description": "Writing with Show on home page switched on, or the newest when none is.",
+      "icon": "pen-nib",
+      "category": "Portfolio",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "heading",
+              "label": "Heading",
+              "type": "string",
+              "required": true,
+              "defaultValue": "Writing",
+              "validation": {
+                "maxLength": 40
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "photographs",
+      "label": "Photographs",
+      "labelSingular": "Photograph",
+      "description": "A single photograph, or a series: put the main picture in Photograph and the rest in More photographs.",
+      "icon": "camera",
+      "sortOrder": 1,
+      "admin": {
+        "listColumns": [
+          "year",
+          "featured"
+        ]
+      },
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/photographs/{slug}",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Photograph",
+          "type": "image",
+          "required": true
+        },
+        {
+          "slug": "place",
+          "label": "Place",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "year",
+          "label": "Year",
+          "type": "string",
+          "translatable": false
+        },
+        {
+          "slug": "featured",
+          "label": "Show on home page",
+          "type": "boolean",
+          "defaultValue": false,
+          "translatable": false
+        },
+        {
+          "slug": "content",
+          "label": "Notes",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "gallery",
+          "label": "More photographs",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 60,
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image",
+                "required": true
+              },
+              {
+                "slug": "caption",
+                "label": "Caption",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "paintings",
+      "label": "Paintings",
+      "labelSingular": "Painting",
+      "description": "One entry for each painting.",
+      "icon": "palette",
+      "sortOrder": 2,
+      "admin": {
+        "listColumns": [
+          "year",
+          "medium",
+          "featured"
+        ]
+      },
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/paintings/{slug}",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Painting",
+          "type": "image",
+          "required": true
+        },
+        {
+          "slug": "medium",
+          "label": "Medium",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "dimensions",
+          "label": "Size",
+          "type": "string"
+        },
+        {
+          "slug": "year",
+          "label": "Year",
+          "type": "string",
+          "translatable": false
+        },
+        {
+          "slug": "featured",
+          "label": "Show on home page",
+          "type": "boolean",
+          "defaultValue": false,
+          "translatable": false
+        },
+        {
+          "slug": "content",
+          "label": "Notes",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "gallery",
+          "label": "Details",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 60,
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image",
+                "required": true
+              },
+              {
+                "slug": "caption",
+                "label": "Caption",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "writings",
+      "label": "Writing",
+      "labelSingular": "Piece",
+      "description": "Stories, poems, essays and notes.",
+      "icon": "pen-nib",
+      "sortOrder": 3,
+      "admin": {
+        "listColumns": [
+          "featured"
+        ]
+      },
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/writing/{slug}",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "summary",
+          "label": "Summary",
+          "type": "text",
+          "searchable": true,
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "featured_image",
+          "label": "Picture (optional)",
+          "type": "image"
+        },
+        {
+          "slug": "featured",
+          "label": "Show on home page",
+          "type": "boolean",
+          "defaultValue": false,
+          "translatable": false
+        },
+        {
+          "slug": "content",
+          "label": "Text",
+          "type": "portableText",
+          "required": true,
+          "searchable": true
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "description": "About, Contact, the home page (slug home, shown at /) and any other page, each at /{slug}.",
+      "sortOrder": 4,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/{slug}",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "layout",
+          "label": "Layout",
+          "type": "blocks",
+          "validation": {
+            "allowedTypes": [
+              "portfolio_statement",
+              "portfolio_selected_work",
+              "portfolio_recent_writing",
+              "portfolio_contact"
+            ],
+            "maxItems": 20
+          }
+        }
+      ]
+    }
+  ],
+  "taxonomies": [],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Primary navigation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Photographs",
+          "url": "/photographs"
+        },
+        {
+          "type": "custom",
+          "label": "Paintings",
+          "url": "/paintings"
+        },
+        {
+          "type": "custom",
+          "label": "Writing",
+          "url": "/writing"
+        },
+        {
+          "type": "custom",
+          "label": "About",
+          "url": "/about"
+        },
+        {
+          "type": "custom",
+          "label": "Contact",
+          "url": "/contact"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "photographs": [
+      {
+        "id": "haying-near-rest-time",
+        "slug": "haying-near-rest-time",
+        "status": "published",
+        "data": {
+          "title": "Haying, near rest time",
+          "featured_image": {
+            "$media": {
+              "file": "assets/photo-1.jpg",
+              "alt": "Farm workers standing among carts and wooden machinery in a mown field"
+            }
+          },
+          "place": "Russian Empire",
+          "year": "1909",
+          "featured": true,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k001",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k002",
+                  "text": "Sergei Prokudin-Gorskii. Placeholder from Wikimedia Commons, public domain. Replace it with your own."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "at-harvest-time",
+        "slug": "at-harvest-time",
+        "status": "published",
+        "data": {
+          "title": "At harvest time",
+          "featured_image": {
+            "$media": {
+              "file": "assets/photo-2.jpg",
+              "alt": "Five people resting among sheaves of corn in a stubble field"
+            }
+          },
+          "place": "Russian Empire",
+          "year": "1909",
+          "featured": true,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k003",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k004",
+                  "text": "Sergei Prokudin-Gorskii. Placeholder from Wikimedia Commons, public domain. Replace it with your own."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "harvesting-tea",
+        "slug": "harvesting-tea",
+        "status": "published",
+        "data": {
+          "title": "Harvesting tea",
+          "featured_image": {
+            "$media": {
+              "file": "assets/photo-3.jpg",
+              "alt": "Dozens of people with baskets picking tea on a hillside"
+            }
+          },
+          "place": "Chakva",
+          "year": "c. 1905–15",
+          "featured": false,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k005",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k006",
+                  "text": "Sergei Prokudin-Gorskii. Placeholder from Wikimedia Commons, public domain. Replace it with your own."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "paintings": [
+      {
+        "id": "interior-with-a-reading-lady",
+        "slug": "interior-with-a-reading-lady",
+        "status": "published",
+        "data": {
+          "title": "Interior with a Reading Lady",
+          "featured_image": {
+            "$media": {
+              "file": "assets/painting-1.jpg",
+              "alt": "A woman in black reading beside a piano in a grey room"
+            }
+          },
+          "medium": "Oil on canvas",
+          "year": "1900",
+          "featured": true,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k007",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k008",
+                  "text": "Vilhelm Hammershøi. Placeholder from Wikimedia Commons, public domain. Replace it with your own."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "interior-strandgade-30",
+        "slug": "interior-strandgade-30",
+        "status": "published",
+        "data": {
+          "title": "Interior, Strandgade 30",
+          "featured_image": {
+            "$media": {
+              "file": "assets/painting-2.jpg",
+              "alt": "A woman reading by a window, its light falling across the floor"
+            }
+          },
+          "medium": "Oil on canvas",
+          "year": "1900",
+          "featured": true,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k009",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k010",
+                  "text": "Vilhelm Hammershøi. Placeholder from Wikimedia Commons, public domain. Replace it with your own."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "courtyard-strandgade-30",
+        "slug": "courtyard-strandgade-30",
+        "status": "published",
+        "data": {
+          "title": "Interior of Courtyard, Strandgade 30",
+          "featured_image": {
+            "$media": {
+              "file": "assets/painting-3.jpg",
+              "alt": "The corner of a courtyard with rows of windows, one of them open"
+            }
+          },
+          "medium": "Oil on canvas",
+          "year": "1899",
+          "featured": false,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k011",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k012",
+                  "text": "Vilhelm Hammershøi. Placeholder from Wikimedia Commons, public domain. Replace it with your own."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "writings": [
+      {
+        "id": "pied-beauty",
+        "slug": "pied-beauty",
+        "status": "published",
+        "data": {
+          "title": "Pied Beauty",
+          "summary": "A poem by Gerard Manley Hopkins, here to show how verse is set.",
+          "featured": true,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k013",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k014",
+                  "text": "Glory be to God for dappled things –\n   For skies of couple-colour as a brinded cow;\n      For rose-moles all in stipple upon trout that swim;\nFresh-firecoal chestnut-falls; finches’ wings;\n   Landscape plotted and pieced – fold, fallow, and plough;\n      And áll trádes, their gear and tackle and trim."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k015",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k016",
+                  "text": "All things counter, original, spare, strange;\n   Whatever is fickle, freckled (who knows how?)\n      With swift, slow; sweet, sour; adazzle, dim;\nHe fathers-forth whose beauty is past change:\n                                Praise him."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k017",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k018",
+                  "text": "Gerard Manley Hopkins, written 1877. Placeholder, public domain. Replace it with your own."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "a-piece-of-prose",
+        "slug": "a-piece-of-prose",
+        "status": "published",
+        "data": {
+          "title": "A piece of prose",
+          "summary": "Placeholder text, to show how a longer piece reads.",
+          "featured": true,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k019",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k020",
+                  "text": "This is where a story, an essay or a note would go. Type straight into the editor, or paste from a document."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "_key": "k021",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k022",
+                  "text": "Headings break up a long piece"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k023",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k024",
+                  "text": "Pictures can sit between paragraphs, and a draft stays private until you publish it."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "blockquote",
+              "_key": "k025",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k026",
+                  "text": "A quotation stands out like this."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "Home",
+          "layout": [
+            {
+              "_type": "portfolio_statement",
+              "_version": 1,
+              "_key": "statement",
+              "text": "Photographs, paintings and writing."
+            },
+            {
+              "_type": "portfolio_selected_work",
+              "_version": 1,
+              "_key": "selected-work",
+              "heading": "Selected work"
+            },
+            {
+              "_type": "portfolio_recent_writing",
+              "_version": 1,
+              "_key": "writing",
+              "heading": "Writing"
+            }
+          ]
+        }
+      },
+      {
+        "id": "about",
+        "slug": "about",
+        "status": "published",
+        "data": {
+          "title": "About",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k027",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k028",
+                  "text": "A few lines about you and your work go here."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "_key": "k029",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k030",
+                  "text": "Edit this page under Pages in the admin."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "contact",
+        "slug": "contact",
+        "status": "published",
+        "data": {
+          "title": "Contact",
+          "layout": [
+            {
+              "_type": "portfolio_contact",
+              "_version": 1,
+              "_key": "contact",
+              "heading": "Get in touch",
+              "email": "hello@example.com",
+              "email_label": "Email"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
