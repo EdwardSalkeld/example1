@@ -22,6 +22,10 @@ export default defineConfig({
 	security: {
 		allowedDomains: [{ hostname: HOSTNAME, protocol: "https" }],
 	},
+	// EmDash fixes its admin at /_emdash/admin; this is the address to remember
+	redirects: {
+		"/admin": "/_emdash/admin",
+	},
 	session: {
 		driver: sessionDrivers.fsLite({ base: "./sessions" }),
 	},

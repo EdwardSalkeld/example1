@@ -1,6 +1,6 @@
 # example-site
 
-A demo site for photographs, paintings and writing, built with [EmDash](https://docs.emdashcms.com/) on Astro. Content is edited at `/_emdash/admin`; saving there needs no build or deploy.
+A demo site for photographs, paintings and writing, built with [EmDash](https://docs.emdashcms.com/) on Astro. Content is edited at `/admin`, which redirects to EmDash's fixed address, `/_emdash/admin`; saving there needs no build or deploy.
 
 ## Working on it
 
