@@ -1,0 +1,23 @@
+---
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageLayoutBlock } from "../../../emdash-env";
+import { getSelectedWriting } from "../../utils/works";
+import WritingList from "../WritingList.astro";
+
+type Props = BlockComponentProps<
+	Extract<PageLayoutBlock, { _type: "portfolio_recent_writing" }>
+>;
+
+const pieces = await getSelectedWriting();
+---
+
+<section class="frame">
+	<h2 class="section-label label">{Astro.props.value.heading}</h2>
+	{pieces.length > 0 ? <WritingList {pieces} headingLevel={3} /> : <p>Nothing here yet.</p>}
+</section>
+
+<style>
+	.section-label {
+		margin-block-end: var(--spacing-xl);
+	}
+</style>

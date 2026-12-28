@@ -1,0 +1,12 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import WorkPage from "../../components/WorkPage.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { entry, error } = await getEmDashEntry("paintings", slug);
+if (error) throw error;
+if (!entry) return Astro.rewrite("/404");
+---
+
+<WorkPage {entry} collection="paintings" back="All paintings" facts={[entry.data.medium, entry.data.dimensions, entry.data.year]} />

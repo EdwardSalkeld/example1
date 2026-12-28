@@ -1,0 +1,71 @@
+---
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import { absoluteImageUrl } from "../../utils/media";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { entry, error } = await getEmDashEntry("writings", slug);
+if (error) throw error;
+if (!entry) return Astro.rewrite("/404");
+
+const { title, summary, featured_image: image, content } = entry.data;
+const seo = getSeoMeta(entry, {
+	siteUrl: Astro.url.origin,
+	path: `/writing/${slug}`,
+	defaultDescription: summary,
+	defaultOgImage: image ? absoluteImageUrl(image, Astro.url.origin) : undefined,
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	type="article"
+	content={{ collection: "writings", id: entry.data.id, slug }}
+>
+	<article class="frame piece">
+		<h1 class="piece__title" {...entry.edit.title}>{title || "Untitled"}</h1>
+		{
+			image && (
+				<div class="piece__image" {...entry.edit.featured_image}>
+					<Image image={image} sizes="(min-width: 768px) 42rem, 100vw" />
+				</div>
+			)
+		}
+		<div class="prose piece__text" {...entry.edit.content}>
+			<PortableText value={content} />
+		</div>
+		<p><a href="/writing">All writing</a></p>
+	</article>
+</Base>
+
+<style>
+	.piece {
+		display: grid;
+		gap: var(--spacing-2xl);
+		padding-block-start: var(--page-head-space);
+	}
+
+	.piece__title {
+		font-size: var(--font-size-title);
+		line-height: var(--leading-none);
+		overflow-wrap: anywhere;
+	}
+
+	.piece__image :global(img) {
+		display: block;
+		max-width: min(100%, 42rem);
+		height: auto;
+	}
+
+	/* Keeps a poem's line breaks and indents */
+	.piece__text :global(p) {
+		white-space: pre-wrap;
+	}
+</style>

@@ -1,0 +1,34 @@
+{
+  "name": "example-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "emdash": {
+    "label": "Portfolio",
+    "seed": "seed/seed.json"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "node ./dist/server/entry.mjs",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.0",
+    "@astrojs/react": "^7.1.10",
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@aws-sdk/s3-request-presigner": "^3.1197.0",
+    "@fontsource-variable/host-grotesk": "^6.0.0",
+    "@fontsource/fragment-mono": "^6.0.0",
+    "astro": "^7.5.0",
+    "emdash": "^1.8.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@vercel/nft": "^1.11.23",
+    "lightningcss": "^1.33.0"
+  }
+}

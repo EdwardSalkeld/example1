@@ -1,0 +1,29 @@
+---
+import { getEmDashCollection } from "emdash";
+import IndexPage from "../../components/IndexPage.astro";
+import WorkGrid from "../../components/WorkGrid.astro";
+import { joinMeta, PAGE_SIZE } from "../../utils/works";
+
+const cursor = Astro.url.searchParams.get("cursor") ?? undefined;
+const { entries, error, nextCursor } = await getEmDashCollection("paintings", {
+	orderBy: { published_at: "desc" },
+	limit: PAGE_SIZE,
+	cursor,
+});
+if (error) {
+	// A malformed cursor fails like a database error: treat it as a broken link
+	if (cursor) return Astro.rewrite("/404");
+	throw error;
+}
+---
+
+<IndexPage title="Paintings" collection="paintings" empty={entries.length === 0} {nextCursor}>
+	<WorkGrid
+		works={entries.map((entry) => ({
+			title: entry.data.title,
+			href: `/paintings/${entry.id}`,
+			image: entry.data.featured_image,
+			meta: joinMeta(entry.data.medium, entry.data.year),
+		}))}
+	/>
+</IndexPage>
