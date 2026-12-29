@@ -22,6 +22,7 @@ const types = entry.data.terms?.[TYPES[collection]] ?? [];
 const seo = getSeoMeta(entry, {
 	siteUrl: Astro.url.origin,
 	path: `/${collection}/${entry.id}`,
+	defaultDescription: caption,
 	defaultOgImage: image ? absoluteImageUrl(image, Astro.url.origin) : undefined,
 });
 // The neighbours on the index page, which lists the newest first
