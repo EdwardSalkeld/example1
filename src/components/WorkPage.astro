@@ -62,7 +62,7 @@ const sizes = "(min-width: 1680px) 1600px, 100vw";
 					{shownFacts.length > 0 && <p class="work__facts">{shownFacts.join(", ")}</p>}
 					{types.length > 0 && (
 						<p class="work__types">
-							{types.map((type) => <a href={`/${collection}/type/${type.slug}`}>{type.label}</a>)}
+							{types.map((type) => <a href={`/${collection}/${type.slug}`}>{type.label}</a>)}
 						</p>
 					)}
 					<div class="prose work__notes" {...entry.edit.content}>
