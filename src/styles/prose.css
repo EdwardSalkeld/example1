@@ -1,16 +1,7 @@
 /*
   prose.css -- reading typography for Portable Text bodies. Wrap rendered
-  content in an element with class="prose". Add "prose-hang" for the
-  editorial layout: from 1024px wide, h2 and h3 hang in the first three
-  columns of a 12-column grid and the text runs beside them. Below that
-  width it is a single column.
-
-  The hang columns are variables, so a page can move them without
-  rewriting the grid, for example full-width images:
-
-  .my-page .prose-hang {
-    --prose-media-column: 1 / -1;
-  }
+  content in an element with class="prose". Add "prose-reading" where the
+  text is the point of the page, as on a piece of writing or About.
 
   These rules sit in @layer base, so overrides in theme.css or in a
   page's own <style> win without specificity tricks. The variables at
@@ -193,7 +184,7 @@
 		border-block-start: 1px solid var(--color-border);
 	}
 
-	/* Media fills its column; captions are mono labels */
+	/* Media fills its column; captions are small labels */
 	.prose figure img,
 	.prose figure video,
 	.prose .emdash-iframe {
@@ -212,7 +203,6 @@
 		line-height: 1.4;
 		letter-spacing: var(--tracking-label);
 		text-align: start;
-		text-transform: uppercase;
 		color: var(--color-muted);
 	}
 
@@ -227,65 +217,20 @@
 		--color-bg-subtle: color-mix(in srgb, var(--color-fill) 50%, transparent);
 	}
 
-	/*
-	 * Hanging heads. The grid's auto-placement puts the block after a
-	 * heading in the heading's row, so the two start on the same line;
-	 * that block takes the heading's offset to keep the tops level.
-	 */
-	@media (min-width: 1024px) {
-		.prose-hang {
-			--prose-head-column: 1 / 4;
-			--prose-text-column: 5 / 12;
-			--prose-media-column: 5 / -1;
-			--prose-quote-column: 3 / 12;
+	/* Writing and pages: larger, in the serif, with line breaks and indents kept for poems */
+	.prose-reading {
+		font-family: var(--font-heading);
+		font-size: 1.375rem;
+		line-height: 1.5;
+		color: var(--color-text);
+	}
 
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			column-gap: var(--gutter);
-			align-items: start;
-		}
+	.prose-reading > :is(p, ul, ol) {
+		max-width: 34em;
+	}
 
-		/*
-		 * An astro-island (the visual editor, or a client-rendered block) is
-		 * display: contents, so its child is the grid item.
-		 */
-		.prose-hang > *,
-		.prose-hang > astro-island > * {
-			grid-column: var(--prose-text-column);
-		}
-
-		.prose-hang > :is(h2, h3) {
-			grid-column: var(--prose-head-column);
-		}
-
-		.prose-hang > :is(figure, .emdash-gallery, .emdash-iframe, .emdash-columns, .emdash-cover) {
-			grid-column: var(--prose-media-column);
-		}
-
-		.prose-hang > :is(.emdash-image--align-wide, .emdash-image--align-full) {
-			grid-column: 1 / -1;
-		}
-
-		.prose-hang > :is(blockquote, .emdash-pullquote) {
-			grid-column: var(--prose-quote-column);
-		}
-
-		/* A quote straight after a heading would collide with it in column 3 */
-		.prose-hang > :is(h2, h3) + :is(blockquote, .emdash-pullquote) {
-			grid-column: var(--prose-text-column);
-		}
-
-		.prose-hang > h2 + * {
-			margin-block-start: var(--prose-section);
-		}
-
-		.prose-hang > h3 + * {
-			margin-block-start: var(--prose-subsection);
-		}
-
-		.prose-hang > :is(h2, h3):first-child + * {
-			margin-block-start: 0;
-		}
+	.prose-reading p {
+		white-space: pre-wrap;
 	}
 }
 

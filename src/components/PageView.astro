@@ -33,7 +33,7 @@ const blocksFirst = startsWithHeading(layout);
 			</div>
 			{showContent && (
 				<div
-					class="frame prose prose-hang page__body page__body--after"
+					class="frame prose prose-reading page__body--after"
 					{...page?.edit.content}
 				>
 					<PortableText value={content} />
@@ -50,7 +50,7 @@ const blocksFirst = startsWithHeading(layout);
 				</header>
 
 				{(showContent || layout.length === 0) && (
-					<div class="prose prose-hang page__body" {...page?.edit.content}>
+					<div class="prose prose-reading" {...page?.edit.content}>
 						{showContent ? (
 							<PortableText value={content} />
 						) : (
@@ -74,7 +74,7 @@ const blocksFirst = startsWithHeading(layout);
 	}
 
 	.page__head {
-		margin-block-end: clamp(2.5rem, 1.5rem + 4vw, 6rem);
+		margin-block-end: var(--spacing-2xl);
 	}
 
 	.page__title {
@@ -86,30 +86,11 @@ const blocksFirst = startsWithHeading(layout);
 		overflow-wrap: anywhere;
 	}
 
-	.page__body {
-		--prose-media-column: 1 / -1;
-	}
-
 	.page__body--after {
 		margin-block-start: var(--section-gap);
 	}
 
-	/* The opening paragraph is the page's lead. */
-	.page .page__body > :global(p:first-child:not(.page__empty)) {
-		max-width: none;
-		color: var(--color-text);
-		font-size: var(--font-size-2xl);
-		font-weight: var(--font-weight-display);
-		line-height: var(--leading-snug);
-		letter-spacing: var(--tracking-tight);
-	}
-
-	.page .page__body > :global(p:first-child + :is(p, ul, ol)) {
-		margin-block-start: var(--prose-media);
-	}
-
 	.page__empty {
-		grid-column: 1 / -1;
 		color: var(--color-muted);
 	}
 
@@ -120,13 +101,5 @@ const blocksFirst = startsWithHeading(layout);
 
 	.page-blocks--first > :global(:first-child) {
 		margin-block-start: var(--page-head-space);
-	}
-
-	@media (min-width: 1024px) {
-		.page .page__body > :global(p:first-child:not(.page__empty)) {
-			grid-column: 1 / 11;
-			font-size: var(--font-size-3xl);
-			line-height: 1.1;
-		}
 	}
 </style>

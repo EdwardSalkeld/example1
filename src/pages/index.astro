@@ -99,7 +99,7 @@ const showContent = Boolean(
 	</div>
 	{
 		showContent && (
-			<div class="frame prose prose-hang home-body" {...home?.edit.content}>
+			<div class="frame prose prose-reading home-body" {...home?.edit.content}>
 				<PortableText value={content} />
 			</div>
 		)
@@ -113,7 +113,6 @@ const showContent = Boolean(
 	}
 
 	.home-body {
-		--prose-media-column: 1 / -1;
 		margin-block-start: var(--section-gap);
 	}
 
