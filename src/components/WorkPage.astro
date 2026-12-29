@@ -5,6 +5,7 @@ import { Image, PortableText } from "emdash/ui";
 import type { Painting, Photograph } from "../../emdash-env";
 import Base from "../layouts/Base.astro";
 import { absoluteImageUrl } from "../utils/media";
+import { TYPES } from "../utils/works";
 
 interface Props {
 	entry: ContentEntry<Photograph> | ContentEntry<Painting>;
@@ -17,6 +18,7 @@ const { entry, collection, back, facts } = Astro.props;
 const { title, featured_image: image, caption, content } = entry.data;
 const gallery = (entry.data.gallery ?? []).filter((item) => item.image);
 const shownFacts = facts.filter((fact) => fact?.trim());
+const types = entry.data.terms?.[TYPES[collection]] ?? [];
 const seo = getSeoMeta(entry, {
 	siteUrl: Astro.url.origin,
 	path: `/${collection}/${entry.id}`,
@@ -58,6 +60,11 @@ const sizes = "(min-width: 1680px) 1600px, 100vw";
 				<div class="work__label">
 					{caption && <p class="work__caption" {...entry.edit.caption}>{caption}</p>}
 					{shownFacts.length > 0 && <p class="work__facts">{shownFacts.join(", ")}</p>}
+					{types.length > 0 && (
+						<p class="work__types">
+							{types.map((type) => <a href={`/${collection}/type/${type.slug}`}>{type.label}</a>)}
+						</p>
+					)}
 					<div class="prose work__notes" {...entry.edit.content}>
 						<PortableText value={content} />
 					</div>
@@ -133,6 +140,12 @@ const sizes = "(min-width: 1680px) 1600px, 100vw";
 
 	.work__image figcaption {
 		margin-block-start: var(--spacing-sm);
+	}
+
+	.work__types {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-xs) var(--spacing-md);
 	}
 
 	.work__notes {

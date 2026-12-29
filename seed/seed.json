@@ -470,7 +470,50 @@
       ]
     }
   ],
-  "taxonomies": [],
+  "taxonomies": [
+    {
+      "name": "painting_type",
+      "label": "Painting types",
+      "labelSingular": "Painting type",
+      "hierarchical": true,
+      "collections": [
+        "paintings"
+      ],
+      "terms": [
+        {
+          "slug": "still-life",
+          "label": "Still life"
+        },
+        {
+          "slug": "landscape",
+          "label": "Landscape"
+        }
+      ]
+    },
+    {
+      "name": "photo_type",
+      "label": "Photo types",
+      "labelSingular": "Photo type",
+      "hierarchical": true,
+      "collections": [
+        "photographs"
+      ],
+      "terms": [
+        {
+          "slug": "industrial",
+          "label": "Industrial"
+        },
+        {
+          "slug": "cyanotypes",
+          "label": "Cyanotypes"
+        },
+        {
+          "slug": "street",
+          "label": "Street"
+        }
+      ]
+    }
+  ],
   "menus": [
     {
       "name": "primary",
@@ -536,6 +579,11 @@
               ]
             }
           ]
+        },
+        "taxonomies": {
+          "photo_type": [
+            "industrial"
+          ]
         }
       },
       {
@@ -568,6 +616,11 @@
               ]
             }
           ]
+        },
+        "taxonomies": {
+          "photo_type": [
+            "industrial"
+          ]
         }
       },
       {
@@ -599,6 +652,11 @@
                 }
               ]
             }
+          ]
+        },
+        "taxonomies": {
+          "photo_type": [
+            "street"
           ]
         }
       }
@@ -634,6 +692,11 @@
               ]
             }
           ]
+        },
+        "taxonomies": {
+          "painting_type": [
+            "still-life"
+          ]
         }
       },
       {
@@ -666,6 +729,11 @@
               ]
             }
           ]
+        },
+        "taxonomies": {
+          "painting_type": [
+            "still-life"
+          ]
         }
       },
       {
@@ -697,6 +765,11 @@
                 }
               ]
             }
+          ]
+        },
+        "taxonomies": {
+          "painting_type": [
+            "landscape"
           ]
         }
       }

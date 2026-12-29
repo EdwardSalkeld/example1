@@ -1,0 +1,22 @@
+---
+import { decodeSlug } from "emdash";
+import IndexPage from "../../../components/IndexPage.astro";
+import WorkGrid from "../../../components/WorkGrid.astro";
+import { getTypes, getWorks } from "../../../utils/works";
+
+const slug = decodeSlug(Astro.params.type);
+const types = await getTypes("photographs");
+const type = types.find((term) => term.slug === slug);
+if (!type) return Astro.rewrite("/404");
+
+const cursor = Astro.url.searchParams.get("cursor") ?? undefined;
+const { works, error, nextCursor } = await getWorks("photographs", cursor, type.slug);
+if (error) {
+	if (cursor) return Astro.rewrite("/404");
+	throw error;
+}
+---
+
+<IndexPage title={type.label} collection="photographs" empty={works.length === 0} {types} current={type.slug} {nextCursor}>
+	<WorkGrid {works} />
+</IndexPage>

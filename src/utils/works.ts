@@ -1,8 +1,42 @@
-import { getEmDashCollection } from "emdash";
+import { getEmDashCollection, getTaxonomyTerms } from "emdash";
 
 export const PAGE_SIZE = 48;
 
-type Visual = "photographs" | "paintings";
+export type Visual = "photographs" | "paintings";
+
+/** Each kind of work has its own list of types, kept in the admin. */
+export const TYPES = {
+	photographs: "photo_type",
+	paintings: "painting_type",
+} as const satisfies Record<Visual, string>;
+
+/** The types that have work in them. */
+export async function getTypes(collection: Visual) {
+	const terms = await getTaxonomyTerms(TYPES[collection]);
+	return terms.filter((term) => term.count);
+}
+
+/** A page of work, newest first: all of it, or one type. */
+export async function getWorks(collection: Visual, cursor?: string, type?: string) {
+	const { entries, error, nextCursor } = await getEmDashCollection(collection, {
+		where: type ? { [TYPES[collection]]: type } : undefined,
+		orderBy: { published_at: "desc" },
+		limit: PAGE_SIZE,
+		cursor,
+	});
+	const works = entries.map((entry) => ({
+		title: entry.data.title,
+		href: `/${collection}/${entry.id}`,
+		image: entry.data.featured_image,
+		caption: entry.data.caption,
+		meta: joinMeta(
+			"place" in entry.data ? entry.data.place : undefined,
+			"medium" in entry.data ? entry.data.medium : undefined,
+			entry.data.year,
+		),
+	}));
+	return { works, error, nextCursor };
+}
 
 /** Shown on the home page: the entries switched on for it, or else the newest. */
 async function chosen<C extends Visual | "writings">(collection: C, limit: number) {
