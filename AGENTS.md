@@ -54,6 +54,7 @@ Photographs, paintings and writing by one person, edited in the admin by someone
 | `/writing`, `/writing/[slug]` | `writings` | List, then one piece |
 | `/[slug]` | `pages` | About, Contact and any page added later |
 
+- Paintings and photographs each have their own list of types (`painting_type`, `photo_type`), a page for each at `/paintings/type/[type]` and `/photographs/type/[type]`. A type with no work in it is hidden.
 - Never crop a picture. `WorkGrid.astro` and `WorkPage.astro` show each one in its own shape.
 - Writing keeps line breaks and indents, for poems.
 - Block types are in `seed/seed.json`, with a component each in `src/components/blocks/`, mapped in `PageBlocks.astro`.

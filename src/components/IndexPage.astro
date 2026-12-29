@@ -7,14 +7,32 @@ interface Props {
 	empty: boolean;
 	/** The next page's cursor, when there is one */
 	nextCursor?: string;
+	types?: { slug: string; label: string }[];
+	/** The slug of the type being shown; all of them without it */
+	current?: string;
 }
 
-const { title, collection, empty, nextCursor } = Astro.props;
+const { title, collection, empty, nextCursor, types = [], current } = Astro.props;
 ---
 
 <Base title={title}>
 	<div class="frame">
 		<h1 class="index-title">{title}</h1>
+		{
+			types.length > 0 && (
+				<nav class="index-types" aria-label="Types">
+					<a href={`/${collection}`} aria-current={current ? undefined : "page"}>All</a>
+					{types.map((type) => (
+						<a
+							href={`/${collection}/type/${type.slug}`}
+							aria-current={type.slug === current ? "page" : undefined}
+						>
+							{type.label}
+						</a>
+					))}
+				</nav>
+			)
+		}
 		{
 			empty ? (
 				<div class="index-empty">
@@ -47,6 +65,33 @@ const { title, collection, empty, nextCursor } = Astro.props;
 		font-size: var(--font-size-title);
 		line-height: var(--leading-none);
 		overflow-wrap: anywhere;
+	}
+
+	.index-types {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-xs) var(--spacing-lg);
+		padding-block-end: var(--spacing-xl);
+	}
+
+	.index-title:has(+ .index-types) {
+		padding-block-end: var(--spacing-lg);
+	}
+
+	.index-types a {
+		padding-block: var(--spacing-xs);
+		color: var(--color-text);
+		text-decoration: none;
+		text-underline-offset: 0.35em;
+	}
+
+	.index-types a:is(:hover, :focus-visible) {
+		text-decoration-line: underline;
+	}
+
+	.index-types a[aria-current="page"] {
+		color: var(--color-brand);
+		text-decoration-line: underline;
 	}
 
 	.index-empty {
