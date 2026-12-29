@@ -46,7 +46,6 @@
 		--font-weight-heading: 500; /* headings, card and row titles */
 		--font-weight-display: 500; /* page titles and the home statement */
 		--font-weight-wordmark: 600; /* site title in the header and footer */
-		--wordmark-fit: 0.54; /* footer wordmark: average letter width in em; raise it if a wider font overflows */
 
 		/* Type scale */
 		--font-size-label: 0.75rem; /* mono uppercase labels */

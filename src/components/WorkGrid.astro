@@ -3,31 +3,43 @@ import type { MediaValue } from "emdash";
 import { Image } from "emdash/ui";
 
 interface Props {
-	works: { title: string; href: string; image?: MediaValue | null; meta?: string }[];
+	works: {
+		title: string;
+		href: string;
+		image?: MediaValue | null;
+		caption?: string | null;
+		meta?: string;
+	}[];
 	headingLevel?: 2 | 3;
 }
 
 const { works, headingLevel = 2 } = Astro.props;
 const Heading = `h${headingLevel}` as const;
+
+/** Width over height, which sets how much of a row a picture takes. */
+function ratio(image?: MediaValue | null): number {
+	return image?.width && image.height ? image.width / image.height : 1;
+}
 ---
 
-{/* Pictures keep their own shape: nothing here may crop a painting */}
+{/* Rows of one height, each picture in its own shape: nothing here may crop a painting */}
 <ul class="works" role="list">
 	{
 		works.map((work, i) => (
-			<li>
+			<li style={`--ratio: ${ratio(work.image).toFixed(4)}`}>
 				<a href={work.href} class="works__link">
 					{work.image && (
 						<Image
 							image={work.image}
 							alt=""
-							sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-							priority={i === 0}
+							sizes="(min-width: 640px) 50vw, 100vw"
+							priority={i < 2}
 						/>
 					)}
 					<Heading class="works__title">{work.title || "Untitled"}</Heading>
-					{work.meta && <p class="works__meta">{work.meta}</p>}
 				</a>
+				{work.caption && <p class="works__caption">{work.caption}</p>}
+				{work.meta && <p class="works__meta">{work.meta}</p>}
 			</li>
 		))
 	}
@@ -37,7 +49,6 @@ const Heading = `h${headingLevel}` as const;
 	.works {
 		display: grid;
 		gap: var(--spacing-2xl) var(--gutter);
-		align-items: end;
 		list-style: none;
 	}
 
@@ -55,32 +66,45 @@ const Heading = `h${headingLevel}` as const;
 
 	.works__title {
 		margin-block-start: var(--spacing-md);
-		font-size: var(--font-size-lg);
+		font-size: 1.375rem;
 		line-height: var(--leading-snug);
 		overflow-wrap: anywhere;
+		transition: color var(--transition-fast);
 	}
 
 	.works__link:is(:hover, :focus-visible) .works__title {
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.2em;
+		color: var(--color-brand);
+	}
+
+	.works__caption {
+		max-width: 38ch;
+		margin-block-start: var(--spacing-xs);
+		color: var(--color-text-secondary);
 	}
 
 	.works__meta {
-		min-height: 1lh;
+		margin-block-start: var(--spacing-xs);
 		color: var(--color-muted);
 		font-size: var(--font-size-sm);
 	}
 
 	@media (min-width: 640px) {
 		.works {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			--row: clamp(17rem, 25vw, 26rem);
+			display: flex;
+			flex-wrap: wrap;
 		}
-	}
 
-	@media (min-width: 1024px) {
-		.works {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+		/* Growing in proportion to its shape keeps every picture in a row the same height */
+		.works > li {
+			flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+			min-width: 0;
+		}
+
+		/* Takes up the rest of the last row, so its pictures don't grow huge */
+		.works::after {
+			content: "";
+			flex: 1000 1 0;
 		}
 	}
 </style>

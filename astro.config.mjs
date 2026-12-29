@@ -86,15 +86,20 @@ export default defineConfig({
 		},
 		{
 			provider: fontProviders.local(),
-			name: "Fragment Mono",
-			cssVariable: "--font-mono",
-			fallbacks: ["monospace"],
+			name: "Alegreya",
+			cssVariable: "--font-serif",
+			fallbacks: ["serif"],
 			options: {
 				variants: [
 					{
-						weight: 400,
+						weight: "400 900",
 						style: "normal",
-						src: ["@fontsource/fragment-mono/files/fragment-mono-latin-400-normal.woff2"],
+						src: ["@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2"],
+					},
+					{
+						weight: "400 900",
+						style: "italic",
+						src: ["@fontsource-variable/alegreya/files/alegreya-latin-wght-italic.woff2"],
 					},
 				],
 			},

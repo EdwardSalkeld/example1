@@ -221,6 +221,11 @@
           "required": true
         },
         {
+          "slug": "caption",
+          "label": "Caption",
+          "type": "text"
+        },
+        {
           "slug": "place",
           "label": "Place",
           "type": "string",
@@ -303,6 +308,11 @@
           "label": "Painting",
           "type": "image",
           "required": true
+        },
+        {
+          "slug": "caption",
+          "label": "Caption",
+          "type": "text"
         },
         {
           "slug": "medium",
@@ -508,6 +518,7 @@
               "alt": "Farm workers standing among carts and wooden machinery in a mown field"
             }
           },
+          "caption": "The last of the morning’s hay, a few minutes before everyone sat down.",
           "place": "Russian Empire",
           "year": "1909",
           "featured": true,
@@ -539,6 +550,7 @@
               "alt": "Five people resting among sheaves of corn in a stubble field"
             }
           },
+          "caption": "Five people and four stooks, all keeping quite still for the camera.",
           "place": "Russian Empire",
           "year": "1909",
           "featured": true,
@@ -570,6 +582,7 @@
               "alt": "Dozens of people with baskets picking tea on a hillside"
             }
           },
+          "caption": "Every basket on the hill, from the front row to the far slope.",
           "place": "Chakva",
           "year": "c. 1905–15",
           "featured": false,
@@ -603,6 +616,7 @@
               "alt": "A woman in black reading beside a piano in a grey room"
             }
           },
+          "caption": "She had reached the last page and did not want to be spoken to.",
           "medium": "Oil on canvas",
           "year": "1900",
           "featured": true,
@@ -634,6 +648,7 @@
               "alt": "A woman reading by a window, its light falling across the floor"
             }
           },
+          "caption": "Half past ten, when the window lies down on the floor.",
           "medium": "Oil on canvas",
           "year": "1900",
           "featured": true,
@@ -665,6 +680,7 @@
               "alt": "The corner of a courtyard with rows of windows, one of them open"
             }
           },
+          "caption": "One window open. Somebody is airing the room.",
           "medium": "Oil on canvas",
           "year": "1899",
           "featured": false,

@@ -95,31 +95,6 @@ function isCurrent(url: string): boolean {
 
 const socialLinks = getSocialLinks(settings?.social);
 
-/** Widths relative to an average lowercase letter; anything else counts as 1. */
-const LETTER_WIDTHS: ReadonlyArray<[RegExp, number]> = [
-	[/[iljI.,:;'’!|]/, 0.3],
-	[/[frtJ ()/-]/, 0.6],
-	[/W/, 1.9],
-	[/[mwM]/, 1.6],
-	[/[\p{Lu}\p{Nd}&]/u, 1.2],
-	[/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]/u, 2],
-];
-const COMBINING_MARK = /\p{M}/u;
-
-/**
- * The title's width in average lowercase letters. Weighting narrow and
- * wide letters lets the footer wordmark fill the frame for any title,
- * all-caps ones included.
- */
-function letterCount(text: string): number {
-	let count = 0;
-	for (const char of text.normalize("NFD")) {
-		if (COMBINING_MARK.test(char)) continue;
-		count += LETTER_WIDTHS.find(([pattern]) => pattern.test(char))?.[1] ?? 1;
-	}
-	return Math.round(count * 100) / 100;
-}
-
 const tagline = settings?.tagline?.trim();
 // The footer menu is the call to action: its name is the heading and its
 // items are the links. It isn't repeated on the pages it links to.
@@ -127,7 +102,6 @@ const ctaHeading = footerMenu?.label.trim();
 const ctaLinks = (footerMenu?.items ?? []).filter((item) => item.label.trim());
 const showCta =
 	ctaLinks.length > 0 && !ctaLinks.some((item) => isCurrent(item.url));
-const wordmarkChars = letterCount(siteTitle);
 const year = new Date().getFullYear();
 ---
 
@@ -139,7 +113,7 @@ const year = new Date().getFullYear();
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
 		<Font cssVariable="--font-sans" preload={[{ style: "normal" }]} />
-		<Font cssVariable="--font-mono" />
+		<Font cssVariable="--font-serif" preload={[{ style: "normal" }]} />
 		<link
 			rel="alternate"
 			type="application/rss+xml"
@@ -337,9 +311,6 @@ const year = new Date().getFullYear();
 						</div>
 					</div>
 				</div>
-				<div class="site-footer__wordmark" aria-hidden="true">
-					<span style={`--chars: ${wordmarkChars}`}>{siteTitle}</span>
-				</div>
 				<div class="site-footer__bottom label">
 					<p>© {year} {siteTitle}</p>
 					<p>Powered by <a href="https://emdashcms.com">EmDash</a></p>
@@ -458,7 +429,7 @@ const year = new Date().getFullYear();
 				}
 
 				a {
-					color: currentColor;
+					color: var(--color-brand);
 					text-decoration-thickness: 1px;
 					text-underline-offset: 0.2em;
 				}
@@ -519,8 +490,8 @@ const year = new Date().getFullYear();
 				}
 
 				::selection {
-					background: var(--color-text);
-					color: var(--color-bg);
+					background: var(--color-brand);
+					color: var(--color-on-brand);
 				}
 
 				@media (prefers-reduced-motion: reduce) {
@@ -547,7 +518,7 @@ const year = new Date().getFullYear();
 					padding-inline: var(--page-margin);
 				}
 
-				/* Mono uppercase micro-label */
+				/* Small label */
 				.label {
 					font-family: var(--font-label);
 					font-size: var(--font-size-label);
@@ -555,7 +526,6 @@ const year = new Date().getFullYear();
 					font-variant-numeric: tabular-nums;
 					line-height: 1.4;
 					letter-spacing: var(--tracking-label);
-					text-transform: uppercase;
 					color: var(--color-muted);
 				}
 
@@ -748,7 +718,6 @@ const year = new Date().getFullYear();
 				justify-content: space-between;
 				gap: var(--spacing-sm) var(--spacing-xl);
 				padding-block: 1.25rem;
-				border-block-end: 1px solid var(--color-border);
 			}
 
 			.site-header__bar--logo {
@@ -758,8 +727,8 @@ const year = new Date().getFullYear();
 			.site-brand {
 				min-width: 0;
 				font-family: var(--font-heading);
-				font-size: var(--font-size-lg);
-				font-weight: var(--font-weight-wordmark);
+				font-size: 1.625rem;
+				font-weight: 500;
 				line-height: var(--leading-snug);
 				letter-spacing: var(--tracking-tight);
 				color: var(--color-text);
@@ -799,6 +768,7 @@ const year = new Date().getFullYear();
 			}
 
 			.site-nav a[aria-current="page"] {
+				color: var(--color-brand);
 				text-decoration-line: underline;
 				text-decoration-color: currentColor;
 			}
@@ -807,10 +777,9 @@ const year = new Date().getFullYear();
 				color: var(--color-muted);
 			}
 
-			/* Footer. Clipped so an unusually wide wordmark can't widen the page. */
+			/* Footer. */
 			.site-footer {
 				margin-block-start: var(--section-gap);
-				overflow-x: clip;
 			}
 
 			.site-footer__cta {
@@ -905,7 +874,6 @@ const year = new Date().getFullYear();
 				font-family: var(--font-label);
 				font-size: var(--font-size-label);
 				letter-spacing: var(--tracking-label);
-				text-transform: uppercase;
 				color: var(--color-muted);
 				text-decoration-thickness: 1px;
 				text-underline-offset: 0.4em;
@@ -920,29 +888,6 @@ const year = new Date().getFullYear();
 			.theme-btn.active {
 				color: var(--color-text);
 				text-decoration-line: underline;
-			}
-
-			/*
-			 * Sized from the title's letter count to fill the frame. At this
-			 * line height the text's hit area reaches up over the links above.
-			 */
-			.site-footer__wordmark {
-				container-type: inline-size;
-				pointer-events: none;
-			}
-
-			/* The negative margin lines the first letter's stem up with the frame edge */
-			.site-footer__wordmark span {
-				display: block;
-				margin-inline-start: -0.04em;
-				padding-block-end: calc(0.2em + var(--spacing-sm));
-				font-family: var(--font-heading);
-				font-size: calc(100cqi / (max(var(--chars), 5) * var(--wordmark-fit)));
-				font-weight: var(--font-weight-wordmark);
-				line-height: 0.8;
-				letter-spacing: -0.045em;
-				white-space: nowrap;
-				color: var(--color-text);
 			}
 
 			.site-footer__bottom {

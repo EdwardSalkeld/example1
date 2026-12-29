@@ -44,7 +44,7 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 
 ## This site
 
-Photographs, paintings and writing by one person, edited in the admin by someone who does not touch the code. The design comes from EmDash's portfolio template: plain paper and ink, so that the only colour is in the pictures.
+Photographs, paintings and writing by one person, edited in the admin by someone who does not touch the code. The design started as EmDash's portfolio template: a cool gallery grey, Alegreya for titles and writing, and ultramarine for links, so that the pictures hold the colour. Colours and type are set in `src/styles/theme.css`.
 
 | Path | Collection | Page |
 | --- | --- | --- |
