@@ -24,7 +24,7 @@ const { title, collection, empty, nextCursor, types = [], current } = Astro.prop
 					<a href={`/${collection}`} aria-current={current ? undefined : "page"}>All</a>
 					{types.map((type) => (
 						<a
-							href={`/${collection}/type/${type.slug}`}
+							href={`/${collection}/${type.slug}`}
 							aria-current={type.slug === current ? "page" : undefined}
 						>
 							{type.label}

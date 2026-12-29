@@ -1,12 +1,52 @@
 ---
 import { decodeSlug, getEmDashEntry } from "emdash";
+import IndexPage from "../../components/IndexPage.astro";
+import WorkGrid from "../../components/WorkGrid.astro";
 import WorkPage from "../../components/WorkPage.astro";
+import { getTypes, getWorks } from "../../utils/works";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
-const { entry, error } = await getEmDashEntry("photographs", slug);
+
+// Types and works share these addresses; a type wins if both have the same one
+const types = await getTypes("photographs");
+const type = types.find((term) => term.slug === slug);
+
+const cursor = Astro.url.searchParams.get("cursor") ?? undefined;
+const list = type && (await getWorks("photographs", cursor, type.slug));
+if (list?.error) {
+	if (cursor) return Astro.rewrite("/404");
+	throw list.error;
+}
+
+const { entry, error } = type
+	? { entry: null, error: undefined }
+	: await getEmDashEntry("photographs", slug);
 if (error) throw error;
-if (!entry) return Astro.rewrite("/404");
+if (!type && !entry) return Astro.rewrite("/404");
 ---
 
-<WorkPage {entry} collection="photographs" back="All photographs" facts={[entry.data.place, entry.data.year]} />
+{
+	type && list && (
+		<IndexPage
+			title={type.label}
+			collection="photographs"
+			empty={list.works.length === 0}
+			types={types}
+			current={type.slug}
+			nextCursor={list.nextCursor}
+		>
+			<WorkGrid works={list.works} />
+		</IndexPage>
+	)
+}
+{
+	entry && (
+		<WorkPage
+			entry={entry}
+			collection="photographs"
+			back="All photographs"
+			facts={[entry.data.place, entry.data.year]}
+		/>
+	)
+}
