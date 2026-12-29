@@ -1,6 +1,6 @@
 ---
 import type { ContentEntry } from "emdash";
-import { getSeoMeta } from "emdash";
+import { getEmDashCollection, getSeoMeta } from "emdash";
 import { Image, PortableText } from "emdash/ui";
 import type { Painting, Photograph } from "../../emdash-env";
 import Base from "../layouts/Base.astro";
@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { entry, collection, back, facts } = Astro.props;
-const { title, featured_image: image, content } = entry.data;
+const { title, featured_image: image, caption, content } = entry.data;
 const gallery = (entry.data.gallery ?? []).filter((item) => item.image);
 const shownFacts = facts.filter((fact) => fact?.trim());
 const seo = getSeoMeta(entry, {
@@ -22,6 +22,15 @@ const seo = getSeoMeta(entry, {
 	path: `/${collection}/${entry.id}`,
 	defaultOgImage: image ? absoluteImageUrl(image, Astro.url.origin) : undefined,
 });
+// The neighbours on the index page, which lists the newest first
+const { entries: siblings } = await getEmDashCollection(collection, {
+	orderBy: { published_at: "desc" },
+	limit: 100,
+});
+const position = siblings.findIndex((sibling) => sibling.data.id === entry.data.id);
+const previous = position > 0 ? siblings[position - 1] : undefined;
+const next = position >= 0 ? siblings[position + 1] : undefined;
+const upright = Boolean(image?.width && image.height && image.width < image.height);
 const sizes = "(min-width: 1680px) 1600px, 100vw";
 ---
 
@@ -36,19 +45,24 @@ const sizes = "(min-width: 1680px) 1600px, 100vw";
 	content={{ collection, id: entry.data.id, slug: entry.id }}
 >
 	<article class="frame work">
-		{
-			image && (
-				<div class="work__image" {...entry.edit.featured_image}>
-					<Image image={image} sizes={sizes} priority />
+		<div class:list={["work__main", { "work__main--upright": upright }]}>
+			{
+				image && (
+					<div class="work__image" {...entry.edit.featured_image}>
+						<Image image={image} sizes={sizes} priority />
+					</div>
+				)
+			}
+			<header class="work__head">
+				<h1 class="work__title" {...entry.edit.title}>{title || "Untitled"}</h1>
+				<div class="work__label">
+					{caption && <p class="work__caption" {...entry.edit.caption}>{caption}</p>}
+					{shownFacts.length > 0 && <p class="work__facts">{shownFacts.join(", ")}</p>}
+					<div class="prose work__notes" {...entry.edit.content}>
+						<PortableText value={content} />
+					</div>
 				</div>
-			)
-		}
-		<header class="work__head">
-			<h1 class="work__title" {...entry.edit.title}>{title || "Untitled"}</h1>
-			{shownFacts.length > 0 && <p class="work__facts">{shownFacts.join(", ")}</p>}
-		</header>
-		<div class="prose work__notes" {...entry.edit.content}>
-			<PortableText value={content} />
+			</header>
 		</div>
 		{
 			gallery.map((item) => (
@@ -58,15 +72,24 @@ const sizes = "(min-width: 1680px) 1600px, 100vw";
 				</figure>
 			))
 		}
-		<p><a href={`/${collection}`}>{back}</a></p>
+		<nav class="work__nav" aria-label="More work">
+			<a href={`/${collection}`}>{back}</a>
+			{previous && <a href={`/${collection}/${previous.id}`} rel="prev">Previous: {previous.data.title || "Untitled"}</a>}
+			{next && <a href={`/${collection}/${next.id}`} rel="next">Next: {next.data.title || "Untitled"}</a>}
+		</nav>
 	</article>
 </Base>
 
 <style>
 	.work {
 		display: grid;
-		gap: var(--spacing-2xl);
-		padding-block-start: var(--spacing-2xl);
+		gap: var(--spacing-3xl);
+		padding-block-start: var(--spacing-lg);
+	}
+
+	.work__main {
+		display: grid;
+		gap: var(--spacing-xl);
 	}
 
 	/* The whole picture, in its own shape, within one screen */
@@ -75,8 +98,13 @@ const sizes = "(min-width: 1680px) 1600px, 100vw";
 		width: auto;
 		max-width: 100%;
 		height: auto;
-		max-height: 85vh;
-		max-height: 85svh;
+		max-height: 80vh;
+		max-height: 80svh;
+	}
+
+	.work__head {
+		display: grid;
+		gap: var(--spacing-md) var(--gutter);
 	}
 
 	.work__title {
@@ -85,13 +113,63 @@ const sizes = "(min-width: 1680px) 1600px, 100vw";
 		overflow-wrap: anywhere;
 	}
 
+	.work__label {
+		display: grid;
+		gap: var(--spacing-sm);
+		align-content: start;
+	}
+
+	.work__caption {
+		max-width: 38ch;
+		font-family: var(--font-heading);
+		font-size: 1.375rem;
+		line-height: 1.4;
+	}
+
 	.work__facts,
 	.work__image figcaption {
-		margin-block-start: var(--spacing-sm);
 		color: var(--color-muted);
+	}
+
+	.work__image figcaption {
+		margin-block-start: var(--spacing-sm);
+	}
+
+	.work__notes {
+		margin-block-start: var(--spacing-md);
+		font-size: var(--font-size-base);
 	}
 
 	.work__notes:empty {
 		display: none;
+	}
+
+	.work__nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-md) var(--spacing-xl);
+		padding-block-start: var(--spacing-lg);
+		border-block-start: 1px solid var(--color-border);
+	}
+
+	.work__nav a:first-child {
+		margin-inline-end: auto;
+	}
+
+	@media (min-width: 900px) {
+		.work__head {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		/* An upright picture leaves room for its label beside it */
+		.work__main--upright {
+			grid-template-columns: auto minmax(18rem, 1fr);
+			gap: clamp(2rem, 4vw, 5rem);
+			align-items: end;
+		}
+
+		.work__main--upright .work__head {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 </style>

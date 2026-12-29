@@ -30,7 +30,7 @@
               ./tsconfig.json
             ];
           };
-          npmDepsHash = "sha256-E14ZjlCt1MLYqroPWx5apM0Zu0FraAhAEmC6ieD3S1Y=";
+          npmDepsHash = "sha256-LsBImk5auVufSzlaOjZelgklipscDQ2ByFLAQJaLlcE=";
           nodejs = pkgs.nodejs_24;
           nativeBuildInputs = [ pkgs.makeWrapper ];
           env = {

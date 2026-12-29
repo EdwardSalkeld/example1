@@ -11,11 +11,8 @@
   changes light and dark mode at once; use light-dark(<light>, <dark>)
   to set different values per mode.
 
-  Two webfonts are loaded in astro.config.mjs: Host Grotesk on
-  --font-sans for headings and body text, and Fragment Mono on
-  --font-mono for labels. Swap a loaded font there. To give one role a
-  different face, or to use a system font, override --font-heading,
-  --font-body or --font-label here.
+  Two webfonts are loaded in astro.config.mjs: Alegreya on --font-serif
+  for titles and writing, and Host Grotesk on --font-sans for the rest.
 
   Example:
 
@@ -29,4 +26,45 @@
 */
 
 :root {
+	/* A gallery wall: cool grey, so that the pictures hold the colour */
+	--color-bg: light-dark(#eef1f1, #14181a);
+	--color-surface: light-dark(#f8fafa, #1c2124);
+	--color-fill: light-dark(#e0e5e5, #242a2e);
+	--color-text: light-dark(#1a2226, #e4e9ea);
+	--color-text-secondary: light-dark(#38444a, #c2cbce);
+	--color-muted: light-dark(#57656b, #94a1a7);
+	--color-border: light-dark(#d0d8d9, #2c3438);
+	--color-border-strong: light-dark(#a9b5b8, #4a565c);
+	/* Ultramarine, the one colour the site itself uses */
+	--color-brand: light-dark(#2b3da6, #a3b2ff);
+	--color-on-brand: light-dark(#f8fafa, #14181a);
+
+	--font-heading: var(--font-serif, Georgia, serif);
+	--font-label: var(--font-sans, system-ui, sans-serif);
+	--font-size-label: 0.875rem;
+	--font-size-display: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+	--font-size-title: clamp(2.5rem, 1.7rem + 3.4vw, 5rem);
+	--leading-none: 1;
+	--leading-tight: 1.08;
+	--tracking-display: -0.015em;
+	--tracking-tight: -0.005em;
+	--tracking-label: 0;
+	--section-gap: clamp(4rem, 2.5rem + 4vw, 7rem);
+	--page-head-space: clamp(2.5rem, 1.5rem + 3vw, 5rem);
+}
+
+/* Browsers without light-dark(): the light values above */
+@supports not (color: light-dark(#000, #fff)) {
+	:root {
+		--color-bg: #eef1f1;
+		--color-surface: #f8fafa;
+		--color-fill: #e0e5e5;
+		--color-text: #1a2226;
+		--color-text-secondary: #38444a;
+		--color-muted: #57656b;
+		--color-border: #d0d8d9;
+		--color-border-strong: #a9b5b8;
+		--color-brand: #2b3da6;
+		--color-on-brand: #f8fafa;
+	}
 }

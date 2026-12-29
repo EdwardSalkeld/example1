@@ -24,7 +24,7 @@ const Heading = index === 0 ? "h1" : "h2";
 
 	/* The h1 type settings, so an h2 statement looks the same */
 	.intro__statement {
-		max-width: 22ch;
+		max-width: 26ch;
 		font-size: var(--font-size-display);
 		font-weight: var(--font-weight-display);
 		line-height: var(--leading-tight);
@@ -53,6 +53,10 @@ const Heading = index === 0 ? "h1" : "h2";
 		}
 
 		.intro__statement {
+			grid-column: 1 / -1;
+		}
+
+		.intro__label + .intro__statement {
 			grid-column: 4 / -1;
 		}
 	}

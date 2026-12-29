@@ -23,6 +23,7 @@ if (error) {
 			title: entry.data.title,
 			href: `/paintings/${entry.id}`,
 			image: entry.data.featured_image,
+			caption: entry.data.caption,
 			meta: joinMeta(entry.data.medium, entry.data.year),
 		}))}
 	/>
